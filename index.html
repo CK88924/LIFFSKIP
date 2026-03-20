@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>處理中...</title>
+    <!-- 引入 LINE LIFF SDK -->
+    <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: sans-serif;
+            background-color: #f5f5f5;
+        }
+        .loader {
+            text-align: center;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="loader">
+        <p>系統處理中，請稍候...</p>
+    </div>
+
+    <script>
+        // LIFF ID
+        const myLiffId = "2009534115-ajfiD9hB"; 
+        
+        // 替換成你想跳轉的目標網址 (例如你的官方帳號加入連結: https://line.me/R/ti/p/@your_bot_id)
+        const targetUrl = "https://line.me/R/ti/p/@016hppbl"; 
+
+        async function initializeLiff() {
+            try {
+                await liff.init({ liffId: myLiffId });
+
+                if (!liff.isLoggedIn()) {
+                    // 如果尚未登入，直接呼叫登入
+                    // 登入後會自動回到這個頁面，並重新執行這個腳本
+                    liff.login({ redirectUri: window.location.href });
+                } else {
+                    // 如果已經登入，可以在這裡默默取得使用者資料 (若你的後端需要紀錄)
+                     const profile = await liff.getProfile();
+                     console.log("取得的 UserID:", profile.userId);
+                    // TODO: 在這裡可以發送 fetch 請求給你的後端 API 來建立帳號
+
+                    // 處理完畢後，直接導向加入頁或聊天室
+                    window.location.replace(targetUrl); 
+                }
+            } catch (err) {
+                console.error("LIFF 初始化失敗", err);
+                alert("系統發生錯誤，請稍後再試。");
+            }
+        }
+
+        // 頁面載入後自動執行
+        initializeLiff();
+    </script>
+</body>
+</html>
